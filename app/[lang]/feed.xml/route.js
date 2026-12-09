@@ -4,12 +4,14 @@ import { SITE, NAME, LANGS, href } from '@/lib/site';
 import { t } from '@/lib/i18n';
 
 export const revalidate = 600;
-export const dynamicParams = false;
-export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
+// Pages are not pre-built: each is rendered on its first visit and then cached. The hosting database refuses
+// connections while a build runs, so pre-building would cache pages without stories. Unknown languages get a 404.
+export const generateStaticParams = () => [];
 const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export async function GET(request, { params }) {
   const { lang } = await params;
+  if (!LANGS.includes(lang)) return new Response('Not found', { status: 404 });
   const s = t(lang);
   const items = await listNews({ lang, limit: 30 });
   const body = `<?xml version="1.0" encoding="UTF-8"?>

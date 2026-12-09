@@ -10,15 +10,16 @@ import { t } from '@/lib/i18n';
 import LangSwitch from '@/components/LangSwitch';
 import Analytics, { CookieSettings } from '@/components/Analytics';
 
-export const dynamicParams = false;
-export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
+// Pages are not pre-built: each is rendered on its first visit and then cached. The hosting database refuses
+// connections while a build runs, so pre-building would cache pages without stories. Unknown languages get a 404.
+export const generateStaticParams = () => [];
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const s = t(lang);
   return {
     metadataBase: new URL(SITE),
-    title: { default: `${NAME}: ${s.tagline}`, template: `%s | ${NAME}` },
+    title: { default: `${s.seo.home} | ${NAME}`, template: `%s | ${NAME}` },
     description: s.description,
     applicationName: NAME,
     alternates: {
@@ -26,8 +27,8 @@ export async function generateMetadata({ params }) {
       languages: { 'hi-IN': '/', 'en-IN': '/en', 'x-default': '/' },
       types: { 'application/rss+xml': [{ url: href(lang, '/feed.xml'), title: `${NAME}: ${s.tagline}` }] },
     },
-    openGraph: { siteName: NAME, type: 'website', locale: lang === 'hi' ? 'hi_IN' : 'en_IN', url: href(lang, '/'), title: `${NAME}: ${s.tagline}`, description: s.description, images: [{ url: `/og-${lang}.png`, width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title: `${NAME}: ${s.tagline}`, description: s.description, images: [`/og-${lang}.png`] },
+    openGraph: { siteName: NAME, type: 'website', locale: lang === 'hi' ? 'hi_IN' : 'en_IN', url: href(lang, '/'), title: `${s.seo.home} | ${NAME}`, description: s.description, images: [{ url: `/og-${lang}.png`, width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', title: `${s.seo.home} | ${NAME}`, description: s.description, images: [`/og-${lang}.png`] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     ...(GOOGLE_VERIFICATION && { verification: { google: GOOGLE_VERIFICATION } }),
   };

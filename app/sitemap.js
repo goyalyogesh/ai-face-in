@@ -3,7 +3,7 @@ import { SITE, href } from '@/lib/site';
 import { listNews } from '@/lib/news';
 import { listContent } from '@/lib/content';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic'; // built on request (the database is unreliable during builds); WordPress reads are still cached 5 min
 
 const entry = (path, extra = {}) => ({
   url: SITE + href('hi', path),

@@ -11,7 +11,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const s = t(lang);
-  return pageMeta({ lang, title: s.scamsTitle, description: s.scamsIntro, path: '/scams' });
+  return pageMeta({ lang, title: s.seo.scams, description: s.seo.scamsDesc, path: '/scams' });
 }
 
 export default async function Scams({ params }) {

@@ -8,7 +8,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const s = t(lang);
-  return pageMeta({ lang, title: s.indiaTitle, description: s.indiaIntro, path: '/india' });
+  return pageMeta({ lang, title: s.seo.india, description: s.seo.indiaDesc, path: '/india' });
 }
 
 export default async function India({ params }) {

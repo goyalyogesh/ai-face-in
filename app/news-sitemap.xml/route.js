@@ -2,7 +2,7 @@
 import { listNews } from '@/lib/news';
 import { SITE, NAME, href } from '@/lib/site';
 
-export const revalidate = 600;
+export const dynamic = 'force-dynamic'; // built on request; WordPress reads are still cached 5 min
 const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export async function GET() {
