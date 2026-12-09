@@ -298,3 +298,21 @@ nav { min-width: 0; }
   .checker { padding: 16px; }
   .checker-row { flex-direction: column-reverse; align-items: stretch; }
 }
+
+/* Clickable cards and tools directory (from aiface.ca) */
+.tool-group { margin-top: 12px; }
+.facts strong { font-weight: 600; font-size: 15px; }
+.tool-group { scroll-margin-top: 16px; }
+/* Clickable cards (tools directory): whole card links to the detail page. */
+.tile-link { position: relative; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.tile-link :is(h2, h3) { font-size: 22px; }
+.tile-link :is(h2, h3) a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--red) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tile-link :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.tile-link .tile-more { margin-top: auto; padding-top: 14px; color: var(--red); font-weight: 600; font-size: 15px; }
+.tile-link .tile-more span { display: inline-block; transition: transform .15s; }
+.tile-link:hover { border-color: var(--red); box-shadow: 0 6px 20px rgba(20, 22, 31, 0.08); transform: translateY(-2px); }
+.tile-link:hover :is(h2, h3) a { color: var(--red); text-decoration-color: var(--red); }
+.tile-link:hover .tile-more span { transform: translateX(4px); }
+.tile-link:has(a:focus-visible) { outline: 3px solid var(--red); outline-offset: 2px; }
+.tile-link :is(h2, h3) a:focus-visible { outline: none; }
+.tabs-wrap { flex-wrap: wrap; }

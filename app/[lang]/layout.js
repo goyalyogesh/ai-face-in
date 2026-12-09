@@ -41,7 +41,7 @@ export default async function RootLayout({ children, params }) {
   if (!isLang(lang)) notFound();
   const s = t(lang);
   const nav = [
-    ['/news', s.nav.news], ['/india', s.nav.india], ['/scams', s.nav.scams], ['/learn', s.nav.learn], ['/fact-check', s.nav.check], ['/about', s.nav.about],
+    ['/news', s.nav.news], ['/india', s.nav.india], ['/scams', s.nav.scams], ['/learn', s.nav.learn], ['/tools', s.nav.tools], ['/fact-check', s.nav.check],
   ];
   const ld = [
     {
