@@ -1,0 +1,39 @@
+# aiface.in — project notes
+
+India-focused sister site of aiface.ca. Separate codebase. Hindi (default, at `/`) + English (`/en`).
+Owner reviews all Hindi guides before publishing. Owner time budget: a few hours a week.
+
+## Stack
+- Next.js 16 App Router (JS), `next build --webpack`, Node 22. Pages live under `app/[lang]`.
+- `next.config.mjs`: root URLs rewrite to `/hi/...`; `/hi/...` redirects to the root path.
+- Content: headless WordPress at aiface.in/cms (not set up yet). Without `WP_URL`, data comes from local JSON in `data/`.
+- One WP post per language: Hindi slug `x`, English slug `x-en`. Categories `News (Hindi)`/`news-hi`, `News (English)`/`news-en`, `Learn (...)`, `Scams (...)`.
+- Claude: Haiku screens stories, Opus writes both languages in one call (`lib/summarize.js`, `lib/guides.js`).
+
+## Commands
+- `npm run ingest -- --preview` — fetch feeds and show what would be published (no writes).
+- `node --env-file=.env.local scripts/ingest.mjs` — real run.
+- `node --env-file=.env.local scripts/content.mjs scams "topic" --facts docs/explainer-facts/scams-common.txt` — draft a guide (saved as draft).
+- `node --env-file=.env.local scripts/content.mjs usage 7` — Claude cost for last 7 days.
+- Cron (daily): `curl -s -H "Authorization: Bearer $CRON_SECRET" https://aiface.in/api/cron/ingest`
+
+## Env vars
+ANTHROPIC_API_KEY, WP_URL, WP_USER, WP_APP_PASSWORD, CRON_SECRET, NEXT_PUBLIC_WHATSAPP_CHANNEL (optional), INGEST_MAX_PER_RUN (default 12).
+
+## Hindi style
+Everyday spoken Hindi (BBC Hindi / Amar Ujala register). "AI" in Latin letters. Brands and abbreviations in Latin. Common English loanwords in Devanagari (ऐप, फ़ोन, डेटा).
+
+## Verified facts (checked 8 Dec 2026)
+- 1930 national cyber crime helpline; cybercrime.gov.in portal (I4C, MHA).
+- Chakshu at sancharsaathi.gov.in for suspected fraud calls/messages (DoT).
+- I4C: police/CBI/ED never arrest on video calls; "digital arrest" does not exist in law.
+- IT Rules amendment on AI-content labelling in force 20 Feb 2026. DPDP Rules notified 13 Nov 2025.
+
+## Share images
+Satori cannot shape Devanagari, so Hindi pages use static `public/og-hi.png`; English stories use `/og/[slug]`.
+Sources for the static images: `public/og-src/*.html` (screenshot at 1200x630).
+
+## Not done yet (needs owner)
+- Hostinger: website for aiface.in, WordPress at /cms, Node app, env vars, daily cron.
+- Starter guides (scams + learn), WhatsApp Channel, GA4, Search Console.
+- Feeds that block us: Business Standard, Moneycontrol, NBT, Aaj Tak, Jagran, Live Hindustan, Zee, News18.
