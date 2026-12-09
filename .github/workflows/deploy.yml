@@ -1,0 +1,51 @@
+# Deploys aiface.in to Hostinger on every push to main (and by hand from the Actions tab).
+# Needs one repository secret: HOSTINGER_API_TOKEN (hPanel > API). Build settings and the site's
+# environment variables stay in hPanel; this only uploads the code and starts the server build.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one instead of cancelling it mid-build.
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+      DOMAIN: aiface.in
+    steps:
+      - name: Check token
+        id: token
+        run: |
+          if [ -z "$HOSTINGER_API_TOKEN" ]; then
+            echo "::warning::HOSTINGER_API_TOKEN secret is not set, skipping deploy."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+
+      - name: Install Hostinger CLI
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          curl -fsSL https://github.com/hostinger/api-cli/releases/latest/download/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Deploy and wait for the build
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          hostinger version
+          hostinger up . --domain "$DOMAIN" --type nodejs --app-type next --node-version 22 \
+            --package-manager npm --yes --no-input --format json
