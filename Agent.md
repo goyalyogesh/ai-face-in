@@ -36,7 +36,7 @@ Sources for the static images: `public/og-src/*.html` (screenshot at 1200x630).
 ## Live setup (Hostinger account u178721135, order 1010489094)
 - Launched 8 Dec 2026. Website type headless WordPress; WordPress install id 31970258 at https://aiface.in/cms (admin `thegoyalyogesh`).
 - Application password `aiface-in-ingest` is used by the pipeline (WordPress → Users → Profile → Application Passwords).
-- Deploy: `git archive HEAD` into an empty folder, then Hostinger `hosting_deploy` (domain aiface.in, nodejs, appType next, Node 22, npm, build, .next).
+- Deploy: a push to `main` on GitHub (`goyalyogesh/ai-face-in`) publishes. Hostinger builds aiface.in on every push (linked 9 December 2026; nodejs, appType next, Node 22, npm, build, .next). Build locally first; after a push, poll `hosting_get-deployment` (domain aiface.in) and check the live pages.
 - Env vars and the daily cron job are set by the owner in hPanel (values are in local `.env.local`).
 
 ## Not done yet (needs owner)
