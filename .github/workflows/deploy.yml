@@ -1,6 +1,6 @@
 # Deploys aiface.in to Hostinger on every push to main (and by hand from the Actions tab).
 # Needs one repository secret: HOSTINGER_API_TOKEN (hPanel > API). Build settings and the site's
-# environment variables stay in hPanel; this only uploads the code and starts the server build.
+# environment variables stay in hPanel; this only uploads the code and waits for the server build.
 name: Deploy to Hostinger
 
 on:
@@ -16,36 +16,48 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  DOMAIN: aiface.in
+  # Hostinger CLI, pinned. To upgrade: change the version and paste the linux-amd64 line from
+  # that release's hostinger-<version>-checksums.sha256.
+  CLI_VERSION: 8.14.0
+  CLI_SHA256: 9b929dfbacf0f3c2a4b7a62878230a44773d2ca455f12fd5671fddca6b4732b2
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
-      DOMAIN: aiface.in
     steps:
       - name: Check token
         id: token
+        env:
+          HAS_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN != '' }}
         run: |
-          if [ -z "$HOSTINGER_API_TOKEN" ]; then
+          if [ "$HAS_TOKEN" != "true" ]; then
             echo "::warning::HOSTINGER_API_TOKEN secret is not set, skipping deploy."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "ok=$HAS_TOKEN" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
         if: steps.token.outputs.ok == 'true'
 
-      - name: Install Hostinger CLI
+      - name: Install Hostinger CLI (pinned, checksum verified)
         if: steps.token.outputs.ok == 'true'
         run: |
-          curl -fsSL https://github.com/hostinger/api-cli/releases/latest/download/install.sh | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          f="hostinger-${CLI_VERSION}-linux-amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/hostinger/api-cli/releases/download/v${CLI_VERSION}/$f"
+          echo "${CLI_SHA256}  $RUNNER_TEMP/$f" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/hcli"
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP/hcli" hostinger
+          echo "$RUNNER_TEMP/hcli" >> "$GITHUB_PATH"
 
       - name: Deploy and wait for the build
         if: steps.token.outputs.ok == 'true'
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          MESSAGE: ${{ github.event.head_commit.message || 'Manual deploy from GitHub Actions' }}
         run: |
-          hostinger version
           hostinger up . --domain "$DOMAIN" --type nodejs --app-type next --node-version 22 \
-            --package-manager npm --yes --no-input --format json
+            --package-manager npm --build-script build --output-directory .next \
+            --message "$(printf '%s' "$MESSAGE" | head -n1 | cut -c1-200)" \
+            --yes --no-input --format json
