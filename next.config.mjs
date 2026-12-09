@@ -1,6 +1,8 @@
 // Languages: pages are built under app/[lang] (hi, en). Hindi is the main language and has no prefix:
 // "/news" is served by app/[lang]=hi. English keeps its prefix: "/en/news".
 export default {
+  // Few build workers, so the build does not open more WordPress database connections than the hosting plan allows.
+  experimental: { cpus: 2 },
   poweredByHeader: false,
   async redirects() {
     return [
