@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Listen from '@/components/Listen';
 import { notFound } from 'next/navigation';
 import { Meta } from '@/components/NewsCard';
 import ShareBar from '@/components/ShareBar';
@@ -51,6 +52,7 @@ export default async function Story({ params }) {
       <nav className="crumbs" aria-label="Breadcrumb"><Link href={href(lang, '/')}>{s.home}</Link> › <Link href={href(lang, '/news')}>{s.newsTitle}</Link></nav>
       <Meta item={item} lang={lang} />
       <h1>{item.title}</h1>
+      <Listen src={item.audio} lang={lang} />
       <p className="lede">{item.summary}</p>
       <div className="why-box">
         <h2>{s.whyItMatters}</h2>

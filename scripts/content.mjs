@@ -2,6 +2,7 @@
 //   npm run content -- learn "topic" ["topic" ...] [--facts file.txt]   draft Learn guides (Hindi + English)
 //   npm run content -- scams "topic" ["topic" ...] [--facts file.txt]   draft Scam shield guides (Hindi + English)
 //   npm run content -- tools ["Tool name" ...] [--publish]                research tool entries (default: starter list)
+//   npm run content -- audio                                            Hindi audio (Sarvam) for every published Hindi post without it
 //   npm run content -- usage [days]                                     API cost per day
 // Drafts appear in WordPress under Posts > Drafts: check the Hindi, then publish BOTH language versions.
 import { readFileSync } from 'node:fs';
@@ -19,6 +20,26 @@ else if (cmd === 'tools') {
   const pub = args.indexOf('--publish');
   if (pub !== -1) args.splice(pub, 1);
   console.log(await draftTools(args.length ? args : STARTER_TOOLS, log, pub !== -1 ? 'publish' : 'draft'));
+}
+else if (cmd === 'audio') {
+  const { wp, termId, cat, baseSlug, store } = await import('../lib/store.js');
+  const { addAudio, newsSpeech, ttsEnabled } = await import('../lib/tts.js');
+  if (!ttsEnabled()) { console.log('Set SARVAM_API_KEY and WP_URL first.'); process.exit(1); }
+  let total = 0;
+  for (const section of ['News', 'Scams', 'Learn', 'Tools']) {
+    const id = await termId('categories', cat(section, 'hi'));
+    if (!id) continue;
+    const posts = await wp(`posts?categories=${id}&per_page=100&_fields=slug`, { authed: true });
+    for (const p of posts) {
+      const slug = baseSlug(p.slug);
+      try {
+        const text = section === 'News' ? newsSpeech(await store().get(slug, 'hi')) : undefined;
+        const r = await addAudio(slug, { text });
+        if (r) { total += r.chars; log(`audio: ${section} ${slug} (${r.chars} chars, ${Math.round(r.bytes / 1024)} KB)`); }
+      } catch (e) { log(`failed: ${slug}: ${e.message}`); }
+    }
+  }
+  log(`done, ${total} characters read`);
 }
 else if (cmd === 'usage') {
   const { readUsage } = await import('../lib/usage.js');

@@ -1,5 +1,6 @@
 // Detail page for a Learn or Scam shield guide.
 import { notFound } from 'next/navigation';
+import Listen from '@/components/Listen';
 import { getContent } from '@/lib/content';
 import { SITE, NAME, LOCALE, clip, pageMeta, formatDate, href } from '@/lib/site';
 import { t } from '@/lib/i18n';
@@ -42,6 +43,7 @@ export default async function GuidePage({ type, params }) {
         <span aria-hidden="true">·</span><span>{s.updated} {formatDate(g.modified, lang)}</span>
       </p>
       <h1>{g.title}</h1>
+      <Listen src={g.meta.audio} lang={lang} />
       <p className="lede">{g.excerpt}</p>
       {g.meta.takeaways?.length > 0 && (
         <div className="why-box"><h2>{s.takeaways}</h2><ul>{g.meta.takeaways.map((x) => <li key={x}>{x}</li>)}</ul></div>

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Listen from '@/components/Listen';
 import { getContent } from '@/lib/content';
 import { CATEGORY_LABEL } from '@/lib/tools';
 import { SITE, clip, pageMeta, formatDate, href } from '@/lib/site';
@@ -33,6 +34,7 @@ export default async function Tool({ params }) {
       <Crumbs lang={lang} section={m.title} path="/tools" />
       <p className="meta">{x.meta.indian && <span className="tag tag-in">{m.indianCompany}</span>}<span className="tag">{CATEGORY_LABEL[lang][x.meta.category] || x.meta.category}</span><span>{x.meta.maker}</span></p>
       <h1>{x.title}</h1>
+      <Listen src={x.meta.audio} lang={lang} />
       <div className="facts">
         <div><span>{m.price}</span><strong>{x.meta.pricing}</strong></div>
         <div><span>{m.freeOption}</span><strong>{x.meta.free ? m.yes : m.no}</strong></div>
