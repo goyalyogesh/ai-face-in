@@ -42,3 +42,10 @@ Sources for the static images: `public/og-src/*.html` (screenshot at 1200x630).
 ## Not done yet (needs owner)
 - Starter guides (scams + learn), WhatsApp Channel, GA4, Search Console.
 - Feeds that block us: Business Standard, Moneycontrol, NBT, Aaj Tak, Jagran, Live Hindustan, Zee, News18.
+
+## Features added 9 Dec 2026
+- **Fact-check** `/fact-check`: `lib/factcheck.js` + `app/api/check/route.js`. Haiku with web search; claims about AI or online scams; answers in the page language; refuses accusations against named people. Limits 5/hour per IP, 100/day. Turnstile human check when TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY are set (add aiface.in to the aiface.ca widget's hostnames in Cloudflare).
+- **Tools** `/tools`: `lib/tools.js`, `npm run content -- tools ["Name" ...] [--publish]`. Categories "Tools (Hindi/English)".
+- **Hindi audio** (Sarvam Bulbul, `lib/tts.js`): MP3 made once per article, uploaded to WordPress media, address saved as `audio` in the meta block. New stories get audio in the daily run when SARVAM_API_KEY is set; `npm run content -- audio` fills in any published Hindi post without it. Voice: SARVAM_SPEAKER (default priya).
+- Pages are rendered on first visit, not at build (the hosting database refuses connections during builds).
+- Google Analytics G-JBPPW5NYY9 (consent mode). Search Console verified by DNS TXT.
