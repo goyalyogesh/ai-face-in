@@ -53,7 +53,7 @@ Sources for the static images: `public/og-src/*.html` (screenshot at 1200x630).
 
 ## Checkpoint: June 2027
 
-The site is a 6-month experiment (agreed 9 December 2026), reviewed together with aiface.ca. Running cost: Claude API credits for the daily news run plus Sarvam audio (about 1 rupee per 50 characters; check the Sarvam dashboard), hosting shared with aiface.ca, and part of the owner's 2–3 hours a week. Keep the domain whatever the decision: it is cheap and the name is hard to get back.
+The site is a 6-month experiment (agreed 9 December 2026), reviewed together with aiface.ca. Running cost: Claude API credits for the daily news run plus Sarvam audio (per character; see the Sarvam dashboard), hosting shared with aiface.ca, and part of the owner's 2–3 hours a week. Keep the domain whatever the decision: it is cheap and the name is hard to get back.
 
 In June 2027, check GA4 (visitors from India), Search Console (clicks and impressions, last 3 months), fact-check use, and cost (`npm run content -- usage 30` for Claude; Sarvam dashboard for audio), then decide:
 
