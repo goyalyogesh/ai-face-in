@@ -14,7 +14,7 @@ const entry = (path, extra = {}) => ({
 export default async function sitemap() {
   const [news, learn, scams] = await Promise.all([listNews({ lang: 'hi', limit: 100 }), listContent('learn', 'hi'), listContent('scams', 'hi')]);
   const pages = [
-    ['/', 'hourly', 1], ['/news', 'hourly', 0.9], ['/india', 'hourly', 0.9], ['/scams', 'weekly', 0.9], ['/learn', 'weekly', 0.8],
+    ['/', 'hourly', 1], ['/news', 'hourly', 0.9], ['/india', 'hourly', 0.9], ['/scams', 'weekly', 0.9], ['/learn', 'weekly', 0.8], ['/fact-check', 'monthly', 0.7],
     ['/about', 'monthly', 0.4], ['/standards', 'yearly', 0.3], ['/privacy', 'yearly', 0.2],
   ];
   const both = (list) => list.flatMap((e) => [e, { ...e, url: e.alternates.languages['en-IN'] }]);

@@ -28,7 +28,9 @@ export default async function Privacy({ params }) {
       <h2>दूसरी वेबसाइटों के लिंक</h2>
       <p>हर खबर अपने असली स्रोत से लिंक होती है। वहां जाने पर उस वेबसाइट की अपनी प्राइवेसी नीति लागू होती है।</p>
       <h2>सामग्री कैसे बनती है</h2>
-      <p>सारांश सार्वजनिक खबरों से, एक AI मॉडल (Anthropic का Claude) की मदद से लिखे जाते हैं। पाठकों की कोई जानकारी AI मॉडल को नहीं भेजी जाती।</p>
+      <p>सारांश सार्वजनिक खबरों से, एक AI मॉडल (Anthropic का Claude) की मदद से लिखे जाते हैं। </p>
+      <h2>फ़ैक्ट चेक टूल</h2>
+      <p>फ़ैक्ट चेक में आप जो दावा लिखते हैं, वह जांच के लिए Anthropic (Claude) को भेजा जाता है, जो वेब पर खोज करता है। दावा और उसका जवाब हमारे सर्वर पर 24 घंटे तक रखे जाते हैं, ताकि वही दावा दोबारा पूछे जाने पर तुरंत जवाब मिल सके; उसके बाद हटा दिए जाते हैं। ज़्यादा इस्तेमाल रोकने के लिए आपका IP पता एक घंटे तक गिना जाता है। अगर "मैं इंसान हूं" जांच चालू है, तो Cloudflare Turnstile आपके ब्राउज़र की जांच करता है। फ़ैक्ट चेक में अपना नाम, फ़ोन नंबर या कोई निजी जानकारी न लिखें। इसके अलावा पाठकों की कोई जानकारी AI मॉडल को नहीं भेजी जाती।</p>
       <h2>आपके अधिकार</h2>
       <p>भारत के डेटा संरक्षण कानून (डिजिटल पर्सनल डेटा प्रोटेक्शन एक्ट, 2023) के तहत आप पूछ सकते हैं कि हमारे पास आपकी कौन-सी निजी जानकारी है, और उसे ठीक करने या हटाने को कह सकते हैं।{mail && <> ईमेल करें: {mail}</>}</p>
       <h2>बदलाव</h2>
@@ -53,7 +55,9 @@ export default async function Privacy({ params }) {
       <h2>Links to other websites</h2>
       <p>Each story links to its original source. Those websites have their own privacy policies, which apply once you leave {NAME}.</p>
       <h2>How content is produced</h2>
-      <p>Summaries are written with the help of an AI model (Claude, by Anthropic) from publicly available news. No information about visitors is sent to the AI model.</p>
+      <p>Summaries are written with the help of an AI model (Claude, by Anthropic) from publicly available news. </p>
+      <h2>Fact-check tool</h2>
+      <p>The claim you type into the fact-checker is sent to Anthropic (Claude), which searches the web to check it. The claim and its answer are kept on our server for up to 24 hours, so a repeated claim can be answered at once, and then deleted. Your IP address is counted for one hour to limit heavy use. If the "I am human" check is turned on, Cloudflare Turnstile checks your browser. Please do not type your name, phone number or other personal details. Apart from this, no information about visitors is sent to the AI model.</p>
       <h2>Your rights</h2>
       <p>Under India’s data protection law (the Digital Personal Data Protection Act, 2023) you can ask what personal information we hold about you and ask us to correct or erase it.{mail && <> Email {mail}.</>}</p>
       <h2>Changes</h2>

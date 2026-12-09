@@ -265,3 +265,36 @@ nav { min-width: 0; }
   .wa-band-inner, .wa-inline { flex-direction: column; align-items: flex-start; }
   .bar { gap: 12px; }
 }
+
+/* Fact-check tool (from aiface.ca) */
+.checker { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin: 18px 0 40px; }
+.checker label { font-weight: 600; display: block; margin-bottom: 8px; }
+.checker textarea { width: 100%; font: 17px/1.5 var(--sans); border: 1px solid #cfcac0; border-radius: 10px; padding: 12px; resize: vertical; background: var(--paper); }
+.checker textarea:focus { outline: 3px solid color-mix(in srgb, var(--red) 40%, transparent); border-color: var(--red); }
+.checker-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 12px; }
+.checker .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.count { font-size: 13px; color: var(--muted); }
+.human { margin-top: 12px; min-height: 65px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.examples { font-size: 14px; color: var(--muted); margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font: 14px var(--sans); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; text-align: left; color: var(--ink-2); }
+.chip:hover { border-color: var(--red); }
+.checking { color: var(--ink-2); font-style: italic; margin-top: 18px; }
+.verdict { border-radius: 14px; padding: 18px 20px; margin-top: 18px; border: 2px solid var(--line); background: var(--paper); }
+.verdict-label { display: inline-block; font: 700 14px var(--sans); text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 999px; margin: 0 0 10px; color: #fff; background: #6a6f80; }
+.verdict-head { font: 600 21px/1.35 var(--serif); margin: 0 0 10px; }
+.verdict h3 { font-size: 17px; margin: 16px 0 6px; }
+.verdict ul { padding-left: 20px; margin: 0; }
+.verdict-true, .verdict-mostly_true { border-color: #9fd3b0; }
+.verdict-true .verdict-label, .verdict-mostly_true .verdict-label, .verdict-tag.verdict-true, .verdict-tag.verdict-mostly_true { background: #1f7a45; color: #fff; }
+.verdict-false { border-color: #f0a3ad; }
+.verdict-false .verdict-label, .verdict-tag.verdict-false { background: var(--red); color: #fff; }
+.verdict-misleading, .verdict-mixed { border-color: #f2d49b; }
+.verdict-misleading .verdict-label, .verdict-mixed .verdict-label, .verdict-tag.verdict-misleading, .verdict-tag.verdict-mixed { background: #a8620a; color: #fff; }
+.fc-list-title { margin-top: 8px; }
+.checking { color: var(--ink-2); font-style: italic; margin-top: 18px; }
+.fc-note { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .checker { padding: 16px; }
+  .checker-row { flex-direction: column-reverse; align-items: stretch; }
+}
