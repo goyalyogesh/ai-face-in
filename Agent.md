@@ -40,7 +40,8 @@ Sources for the static images: `public/og-src/*.html` (screenshot at 1200x630).
 - Env vars and the daily cron job are set by the owner in hPanel (values are in local `.env.local`).
 
 ## Not done yet (needs owner)
-- Starter guides (scams + learn), WhatsApp Channel, GA4, Search Console.
+- WhatsApp Channel.
+- Domain `aiface.in` expires 10 Feb 2027: turn on auto-renew or renew for several years in hPanel (check first whether the plan's free domain covers it).
 - Feeds that block us: Business Standard, Moneycontrol, NBT, Aaj Tak, Jagran, Live Hindustan, Zee, News18.
 
 ## Features added 9 Dec 2026
@@ -49,3 +50,15 @@ Sources for the static images: `public/og-src/*.html` (screenshot at 1200x630).
 - **Hindi audio** (Sarvam Bulbul, `lib/tts.js`): MP3 made once per article, uploaded to WordPress media, address saved as `audio` in the meta block. New stories get audio in the daily run when SARVAM_API_KEY is set; `npm run content -- audio` fills in any published Hindi post without it. Voice: SARVAM_SPEAKER (default priya).
 - Pages are rendered on first visit, not at build (the hosting database refuses connections during builds).
 - Google Analytics G-JBPPW5NYY9 (consent mode). Search Console verified by DNS TXT.
+
+## Checkpoint: June 2027
+
+The site is a 6-month experiment (agreed 9 December 2026), reviewed together with aiface.ca. Running cost: Claude API credits for the daily news run plus Sarvam audio (about 1 rupee per 50 characters; check the Sarvam dashboard), hosting shared with aiface.ca, and part of the owner's 2–3 hours a week. Keep the domain whatever the decision: it is cheap and the name is hard to get back.
+
+In June 2027, check GA4 (visitors from India), Search Console (clicks and impressions, last 3 months), fact-check use, and cost (`npm run content -- usage 30` for Claude; Sarvam dashboard for audio), then decide:
+
+| Result by June 2027 | Decision |
+|---|---|
+| 2,000+ visitors a month, or Search Console clicks growing three months in a row, or 300+ WhatsApp Channel followers | Keep going and invest more (more guides, more Indian languages) |
+| Some growth, but below that | Autopilot: daily news only, no new guides or tools; consider turning off audio for new stories |
+| Almost no visitors | Stop the daily cron job and leave the existing pages online (near-zero cost, pages keep collecting search traffic) |
